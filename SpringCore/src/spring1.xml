@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN 2.0//EN" "http://www.springframework.org/dtd/spring-beans-2.0.dtd">
+
+<beans>	
+	<bean id="circle" class="com.tutorial.spring1.Circle">
+		<!-- Setter Injection -->
+		<property name="radius" value="7" />
+		<!-- Injecting nested object -->
+		<property name="center" ref="origin" />
+	</bean>
+	<bean id="origin" class="com.tutorial.spring1.Point">
+		<property name="x" value="0" />
+		<property name="y" value="0" />
+	</bean>
+	<!-- Alias for a bean -->
+	<alias name="origin" alias="point0" />
+	
+	
+	<bean id="triangle" class="com.tutorial.spring1.Triangle">
+		<!-- Constructor Injection -->
+		<constructor-arg type="java.lang.String" index="0" value="Equilateral" />
+		<constructor-arg type="int" index="1" value="20" />
+	</bean>
+	
+	
+	<!-- Example of using list -->
+	<!-- map and set are also similar, see docs -->
+	<bean id="polygon" class="com.tutorial.spring1.Polygon">
+		<property name="points">
+			<list>
+				<!-- Points for the polygon -->
+				<ref bean="point0" />
+				<!-- Nested beans (don't require id) -->
+				<bean class="com.tutorial.spring1.Point">
+					<property name="x" value="4" />
+					<property name="y" value="2" />
+				</bean>
+				<bean class="com.tutorial.spring1.Point">
+					<property name="x" value="6" />
+					<property name="y" value="1" />
+				</bean>
+				<bean class="com.tutorial.spring1.Point">
+					<property name="x" value="-1" />
+					<property name="y" value="8" />
+				</bean>
+			</list>
+		</property>
+	</bean>
+	
+	
+	
+	
+	<!-- autowire example: 
+		<bean id="circle" autowire="byName" />
+		this will check the variable name inside this bean to match with beans in spring container
+	-->
+	<!-- Bean scopes: singleton, prototype, etc. It decides how the beans are initialized and their lifecycle. -->
+</beans>
